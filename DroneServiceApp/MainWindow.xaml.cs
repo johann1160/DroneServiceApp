@@ -187,5 +187,55 @@ namespace DroneServiceApp
                 txtStatus.Text = "Error adding the item: " + ex.Message;
             }
         }
+
+        //6.12 clicking the regular ListView shows the name and problem in the text boxes
+        private void LvRegular_MouseClick(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                int index = lvRegular.SelectedIndex;
+                if (index == -1)
+                {
+                    return; //clicked on nothing
+                }
+
+                Drone drone = RegularService.ElementAt(index);
+                txtClientName.Text = drone.GetClientName();
+                txtServiceProblem.Text = drone.GetServiceProblem();
+
+                txtStatus.Foreground = Brushes.Black;
+                txtStatus.Text = "Showing " + drone.GetClientName() + " from the regular queue.";
+            }
+            catch (Exception ex)
+            {
+                txtStatus.Foreground = Brushes.Red;
+                txtStatus.Text = "Error showing the item: " + ex.Message;
+            }
+        }
+
+        //6.13 clicking the express ListView shows the name and problem in the text boxes
+        private void LvExpress_MouseClick(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                int index = lvExpress.SelectedIndex;
+                if (index == -1)
+                {
+                    return; //clicked on nothing
+                }
+
+                Drone drone = ExpressService.ElementAt(index);
+                txtClientName.Text = drone.GetClientName();
+                txtServiceProblem.Text = drone.GetServiceProblem();
+
+                txtStatus.Foreground = Brushes.Black;
+                txtStatus.Text = "Showing " + drone.GetClientName() + " from the express queue.";
+            }
+            catch (Exception ex)
+            {
+                txtStatus.Foreground = Brushes.Red;
+                txtStatus.Text = "Error showing the item: " + ex.Message;
+            }
+        }
     }
 }

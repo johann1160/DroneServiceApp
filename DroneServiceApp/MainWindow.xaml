@@ -73,7 +73,7 @@
                     <DockPanel>
                         <Button x:Name="btnFinishRegular" DockPanel.Dock="Bottom" Content="Finish Regular Service"
                                 Height="30" Width="180" HorizontalAlignment="Right" Margin="0,5,0,0" />
-                        <ListView x:Name="lvRegular"
+                        <ListView x:Name="lvRegular" PreviewMouseLeftButtonUp="LvRegular_MouseClick"
                                   SelectionMode="Single">
                             <ListView.View>
                                 <GridView>
@@ -92,7 +92,7 @@
                     <DockPanel>
                         <Button x:Name="btnFinishExpress" DockPanel.Dock="Bottom" Content="Finish Express Service"
                                 Height="30" Width="180" HorizontalAlignment="Right" Margin="0,5,0,0" />
-                        <ListView x:Name="lvExpress"
+                        <ListView x:Name="lvExpress" PreviewMouseLeftButtonUp="LvExpress_MouseClick"
                                   SelectionMode="Single">
                             <ListView.View>
                                 <GridView>
