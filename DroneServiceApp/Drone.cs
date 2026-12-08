@@ -2,11 +2,11 @@ using System.Globalization;
 
 namespace DroneServiceApp
 {
-    //Separate class that holds the data for one drone.
+    //6.1 Separate class that holds the data for one drone.
     //The attributes are private and the get and set methods are separate and public.
     public class Drone
     {
-        //attributes
+        //6.1 attributes
         private string clientName;
         private string droneModel;
         private string serviceProblem;
@@ -33,7 +33,7 @@ namespace DroneServiceApp
             return clientName;
         }
 
-        //Client Name saved in Title Case 
+        //6.1 Client Name saved in Title Case 
         public void SetClientName(string newClientName)
         {
             TextInfo textInfo = CultureInfo.CurrentCulture.TextInfo;
@@ -55,7 +55,7 @@ namespace DroneServiceApp
             return serviceProblem;
         }
 
-        //Service Problem saved in Sentence case
+        //6.1 Service Problem saved in Sentence case
         public void SetServiceProblem(string newServiceProblem)
         {
             if (newServiceProblem.Length > 0)
@@ -89,7 +89,7 @@ namespace DroneServiceApp
             serviceTag = newServiceTag;
         }
 
-        //display that returns the Client Name and Service Cost
+        //6.1 display that returns the Client Name and Service Cost
         public string Display()
         {
             return clientName + " - $" + serviceCost.ToString("0.00");
