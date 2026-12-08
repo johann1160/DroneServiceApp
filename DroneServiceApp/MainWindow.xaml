@@ -35,7 +35,7 @@
                              MaxLength="250" />
 
                     <Label Content="Service Cost ($):" Padding="0,0,0,2" />
-                    <TextBox x:Name="txtServiceCost" Height="24" MaxLength="10" PreviewTextInput="TxtServiceCost_PreviewTextInput" />
+                    <TextBox x:Name="txtServiceCost" Height="24" MaxLength="10" PreviewTextInput="TxtServiceCost_PreviewTextInput" PreviewKeyDown="TxtServiceCost_PreviewKeyDown" />
 
                     <!-- GUI Feature 1: numeric control, 100 to 900 in steps of 10 -->
                     <Label Content="Service Tag:" Padding="0,0,0,2" />

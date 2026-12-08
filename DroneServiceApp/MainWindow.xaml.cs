@@ -24,6 +24,7 @@ namespace DroneServiceApp
         public MainWindow()
         {
             InitializeComponent();
+            DataObject.AddPastingHandler(txtServiceCost, TxtServiceCost_Pasting); //6.10 blocks pasting in the service cost box
         }
 
         //6.7 returns whether the radio button is express or regular.
@@ -88,6 +89,25 @@ namespace DroneServiceApp
                 txtStatus.Foreground = Brushes.Red;
                 txtStatus.Text = "Error checking the service cost: " + ex.Message;
             }
+        }
+
+        //6.10 blocks the space bar in the service cost box
+        private void TxtServiceCost_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Space)
+            {
+                e.Handled = true; //blocks the space
+                txtStatus.Foreground = Brushes.Red;
+                txtStatus.Text = "Spaces are not allowed in the service cost box.";
+            }
+        }
+
+        //6.10 blocks pasting into the service cost box
+        private void TxtServiceCost_Pasting(object sender, DataObjectPastingEventArgs e)
+        {
+            e.CancelCommand(); //blocks the paste
+            txtStatus.Foreground = Brushes.Red;
+            txtStatus.Text = "Pasting is not allowed in the service cost box. Please type the cost.";
         }
 
         //6.11 adds 10 to the service tag for the next drone
