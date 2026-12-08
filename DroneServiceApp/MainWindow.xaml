@@ -56,7 +56,7 @@
                     <Button x:Name="btnAddNewItem" Content="Add New Item" Height="30"
                             Margin="0,14,0,0" Click="AddNewItem" />
                     <Button x:Name="btnClear" Content="Clear" Height="26"
-                            Margin="0,6,0,0" />
+                            Margin="0,6,0,0" Click="BtnClear_Click" />
                 </StackPanel>
             </GroupBox>
 
@@ -110,7 +110,7 @@
                 <!-- GUI Feature 5: ListBox of finished items (Client Name and Service Cost) -->
                 <GroupBox Grid.Row="2" Header="Finished Service Items (double click to remove when paid and collected)"
                           Padding="5" Margin="0,5,0,0">
-                    <ListBox x:Name="lstFinished" />
+                    <ListBox x:Name="lstFinished" MouseDoubleClick="LstFinished_MouseDoubleClick" />
                 </GroupBox>
             </Grid>
         </Grid>

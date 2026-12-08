@@ -1,0 +1,13 @@
+# Doxygen settings for the Drone Service App
+PROJECT_NAME           = "Drone Service Application"
+PROJECT_BRIEF          = "Icarus Pty Ltd drone service app"
+OUTPUT_DIRECTORY       = Docs
+INPUT                  = DroneServiceApp
+FILE_PATTERNS          = *.cs
+EXCLUDE_PATTERNS       = */bin/* */obj/*
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO

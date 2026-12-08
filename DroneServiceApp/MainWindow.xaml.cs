@@ -71,12 +71,22 @@ namespace DroneServiceApp
         //6.10 stops the key if it would make the service cost invalid
         private void TxtServiceCost_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {
-            string newText = txtServiceCost.Text.Insert(txtServiceCost.CaretIndex, e.Text);
-
-            if (!IsValidServiceCost(newText))
+            try
             {
-                e.Handled = true; //blocks the key
-                txtStatus.Text = "Service cost can only be a number with up to 2 decimal places.";
+                string newText = txtServiceCost.Text.Insert(txtServiceCost.CaretIndex, e.Text);
+
+                if (!IsValidServiceCost(newText))
+                {
+                    e.Handled = true; //blocks the key
+                    txtStatus.Foreground = Brushes.Red;
+                    txtStatus.Text = "Service cost can only be a number with up to 2 decimal places.";
+                }
+            }
+            catch (Exception ex)
+            {
+                e.Handled = true;
+                txtStatus.Foreground = Brushes.Red;
+                txtStatus.Text = "Error checking the service cost: " + ex.Message;
             }
         }
 
@@ -299,6 +309,49 @@ namespace DroneServiceApp
             {
                 txtStatus.Foreground = Brushes.Red;
                 txtStatus.Text = "Error finishing the express service: " + ex.Message;
+            }
+        }
+
+        //6.16 double clicking a finished drone removes it from the ListBox and from FinishedList
+        private void LstFinished_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                int index = lstFinished.SelectedIndex;
+                if (index == -1)
+                {
+                    txtStatus.Foreground = Brushes.Red;
+                    txtStatus.Text = "Please double click on a finished item to remove it.";
+                    return;
+                }
+
+                Drone collected = FinishedList[index];
+                FinishedList.RemoveAt(index);
+                DisplayFinishedList();
+
+                txtStatus.Foreground = Brushes.Black;
+                txtStatus.Text = collected.GetClientName() + " has paid and collected their drone.";
+            }
+            catch (Exception ex)
+            {
+                txtStatus.Foreground = Brushes.Red;
+                txtStatus.Text = "Error removing the item: " + ex.Message;
+            }
+        }
+
+        //clear button clears all the textboxes
+        private void BtnClear_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                ClearTextBoxes();
+                txtStatus.Foreground = Brushes.Black;
+                txtStatus.Text = "Textboxes cleared.";
+            }
+            catch (Exception ex)
+            {
+                txtStatus.Foreground = Brushes.Red;
+                txtStatus.Text = "Error clearing the textboxes: " + ex.Message;
             }
         }
     }
