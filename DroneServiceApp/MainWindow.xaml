@@ -72,7 +72,7 @@
                 <GroupBox Grid.Row="0" Header="Regular Service Queue" Padding="5">
                     <DockPanel>
                         <Button x:Name="btnFinishRegular" DockPanel.Dock="Bottom" Content="Finish Regular Service"
-                                Height="30" Width="180" HorizontalAlignment="Right" Margin="0,5,0,0" />
+                                Height="30" Width="180" HorizontalAlignment="Right" Margin="0,5,0,0" Click="BtnFinishRegular_Click" />
                         <ListView x:Name="lvRegular" PreviewMouseLeftButtonUp="LvRegular_MouseClick"
                                   SelectionMode="Single">
                             <ListView.View>
@@ -91,7 +91,7 @@
                 <GroupBox Grid.Row="1" Header="Express Service Queue" Padding="5" Margin="0,5,0,0">
                     <DockPanel>
                         <Button x:Name="btnFinishExpress" DockPanel.Dock="Bottom" Content="Finish Express Service"
-                                Height="30" Width="180" HorizontalAlignment="Right" Margin="0,5,0,0" />
+                                Height="30" Width="180" HorizontalAlignment="Right" Margin="0,5,0,0" Click="BtnFinishExpress_Click" />
                         <ListView x:Name="lvExpress" PreviewMouseLeftButtonUp="LvExpress_MouseClick"
                                   SelectionMode="Single">
                             <ListView.View>

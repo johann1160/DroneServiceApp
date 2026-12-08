@@ -237,5 +237,69 @@ namespace DroneServiceApp
                 txtStatus.Text = "Error showing the item: " + ex.Message;
             }
         }
+
+        //display for the finsishedlist
+        private void DisplayFinishedList()
+        {
+            lstFinished.Items.Clear();
+            foreach (Drone drone in FinishedList)
+            {
+                lstFinished.Items.Add(drone.Display());
+            }
+        }
+
+        //6.14 moves drone from regular to finshed list
+        private void BtnFinishRegular_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (RegularService.Count == 0)
+                {
+                    txtStatus.Foreground = Brushes.Red;
+                    txtStatus.Text = "There are no drones in the regular queue.";
+                    return;
+                }
+
+                Drone finished = RegularService.Dequeue();
+                FinishedList.Add(finished);
+                DisplayRegularQueue();
+                DisplayFinishedList();
+
+                txtStatus.Foreground = Brushes.Black;
+                txtStatus.Text = finished.GetClientName() + " finished";
+            }
+            catch (Exception ex)
+            {
+                txtStatus.Foreground = Brushes.Red;
+                txtStatus.Text = "Error finishing the regular service: " + ex.Message;
+            }
+        }
+
+        //6.15 moves drone from express to finished list
+        private void BtnFinishExpress_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (ExpressService.Count == 0)
+                {
+                    txtStatus.Foreground = Brushes.Red;
+                    txtStatus.Text = "There are no drones in the express queue.";
+                    return;
+                }
+
+                Drone finished = ExpressService.Dequeue();
+                FinishedList.Add(finished);
+                DisplayExpressQueue();
+                DisplayFinishedList();
+
+                txtStatus.Foreground = Brushes.Black;
+                txtStatus.Text = finished.GetClientName() + " finished";
+            }
+            catch (Exception ex)
+            {
+                txtStatus.Foreground = Brushes.Red;
+                txtStatus.Text = "Error finishing the express service: " + ex.Message;
+            }
+        }
     }
 }
