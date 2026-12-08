@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace DroneServiceApp
 {
@@ -83,6 +84,108 @@ namespace DroneServiceApp
         private void IncrementServiceTag()
         {
             numServiceTag.Value = numServiceTag.Value + 10;
+        }
+
+        //6.17 clears all the textboxes after a service item has been added
+        private void ClearTextBoxes()
+        {
+            txtClientName.Clear();
+            txtDroneModel.Clear();
+            txtServiceProblem.Clear();
+            txtServiceCost.Clear();
+        }
+
+        //6.8 displays all the drones in the RegularService queue
+        private void DisplayRegularQueue()
+        {
+            lvRegular.Items.Clear();
+            foreach (Drone drone in RegularService)
+            {
+                lvRegular.Items.Add(new
+                {
+                    ServiceTag = drone.GetServiceTag(),
+                    ClientName = drone.GetClientName(),
+                    DroneModel = drone.GetDroneModel(),
+                    ServiceProblem = drone.GetServiceProblem(),
+                    ServiceCost = "$" + drone.GetServiceCost().ToString("0.00")
+                });
+            }
+        }
+
+        //6.9 displays all the drones in the ExpressService queue
+        private void DisplayExpressQueue()
+        {
+            lvExpress.Items.Clear();
+            foreach (Drone drone in ExpressService)
+            {
+                lvExpress.Items.Add(new
+                {
+                    ServiceTag = drone.GetServiceTag(),
+                    ClientName = drone.GetClientName(),
+                    DroneModel = drone.GetDroneModel(),
+                    ServiceProblem = drone.GetServiceProblem(),
+                    ServiceCost = "$" + drone.GetServiceCost().ToString("0.00")
+                });
+            }
+        }
+
+        //6.5 Button action adding drone info to its q
+        private void AddNewItem(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                //check all the boxes are filled
+                if (txtClientName.Text == "" || txtDroneModel.Text == "" || txtServiceProblem.Text == "" || txtServiceCost.Text == "")
+                {
+                    txtStatus.Foreground = Brushes.Red;
+                    txtStatus.Text = "Please fill in the boxes before adding.";
+                    return;
+                }
+
+                //check the cost box is filled with a number
+                double serviceCost;
+                if (!double.TryParse(txtServiceCost.Text, out serviceCost))
+                {
+                    txtStatus.Foreground = Brushes.Red;
+                    txtStatus.Text = "Service cost must be a number upto 2 decimals";
+                    return;
+                }
+
+                int serviceTag = (int)numServiceTag.Value;
+
+                //6.7 check which q to join
+                string priority = GetServicePriority();
+
+                Drone newDrone = new Drone(txtClientName.Text, txtDroneModel.Text, txtServiceProblem.Text, serviceCost, serviceTag);
+
+                //6.11 increment the service tag before adding to a q
+                IncrementServiceTag();
+
+                if (priority == "Express")
+                {
+                    //6.6 add express increase of 15% 
+                    newDrone.SetServiceCost(serviceCost * 1.15);
+                    ExpressService.Enqueue(newDrone);
+                    DisplayExpressQueue();
+                }
+                else
+                {
+                    //add to normal q without increasing cost
+                    RegularService.Enqueue(newDrone);
+                    DisplayRegularQueue();
+                }
+
+                //6.17 clear the textboxes
+                ClearTextBoxes();
+
+                txtStatus.Foreground = Brushes.Black;
+                txtStatus.Text = newDrone.GetClientName() + " added to the " + priority + " queue.";
+            }
+            catch (Exception ex)
+            {
+                txtStatus.Foreground = Brushes.Red;
+                txtStatus.Text = "Error adding the item: " + ex.Message;
+            }
         }
     }
 }

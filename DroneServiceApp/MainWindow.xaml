@@ -54,7 +54,7 @@
                     </GroupBox>
 
                     <Button x:Name="btnAddNewItem" Content="Add New Item" Height="30"
-                            Margin="0,14,0,0" />
+                            Margin="0,14,0,0" Click="AddNewItem" />
                     <Button x:Name="btnClear" Content="Clear" Height="26"
                             Margin="0,6,0,0" />
                 </StackPanel>
