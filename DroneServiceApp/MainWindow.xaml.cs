@@ -23,5 +23,18 @@ namespace DroneServiceApp
         {
             InitializeComponent();
         }
+
+        //6.7 returns whether the radio button is express or regular.
+        private string GetServicePriority()
+        {
+            if (rbExpress.IsChecked == true)
+            {
+                return "Express";
+            }
+            else
+            {
+                return "Regular";
+            }
+        }
     }
 }
